@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smell n' Buy</title>
+  <link rel="stylesheet" href="womenfragrances.html">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="menfragrances.html">
+
+  <!-- Favicon PNG -->
+ <!-- Favicon Links -->
+  <!-- instant SVG favicon (data URI) — paste inside <head> -->
+<link rel="icon" href="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <rect width='100' height='100' fill='%23ffffff'/>
+  <circle cx='50' cy='50' r='45' fill='%23d4af37'/>
+  <text x='50' y='68' font-size='65' text-anchor='middle' font-family='Brush Script MT, cursive' fill='%23000000'>S</text>
+</svg>">
+
+
+
+
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+    body{background:url(background.jpg); margin: 0;
+      height: 100vh; background-size: cover; /* image poore area ko cover karegi */
+      background-position: center; /* image center me rahegi */
+      background-repeat: no-repeat; /* repeat nahi hogi */color:#333;overflow-x:hidden;opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlide 1s ease-out forwards;
+}
+     
+      @keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    /* Navbar */
+    .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 8%;background:#eeeae0;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);position:sticky;top:0;z-index:999;
+    }
+    .navbar img{height:50px;}
+    .nav-links{list-style:none;display:flex;gap:25px;}
+    .nav-links li a{text-decoration:none;color:#333;font-weight:500;transition:.3s;}
+    .nav-links li a:hover{color:#d4af37;}
+    .search-btn{background:#d4af37;color:#fff;border:none;padding:6px 14px;
+      border-radius:20px;cursor:pointer;transition:.3s;}
+    .search-btn:hover{background:#e0ae31;}
+
+   .search-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);display:flex;justify-content:center;
+  align-items:center;z-index:1000;visibility:hidden;opacity:0;
+  transition:opacity 0.3s, visibility 0.3s;
+}
+.search-overlay.active{visibility:visible;opacity:1;}
+.search-box{width:80%;max-width:600px;}
+.search-box input{width:100%;padding:15px;font-size:20px;
+  border:none;border-radius:8px;}
+.close-btn{position:absolute;top:20px;right:30px;font-size:28px;
+  color:#fff;cursor:pointer;}
+      /* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #333;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* hide links by default */
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 8%;
+    background: #eeeae0;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+  }
+  .nav-links li {
+    margin: 10px 0;
+  }
+  .nav-links.show {
+    display: flex; /* show links when menu open */
+  }
+  .menu-toggle {
+    display: block; /* hamburger button visible only on mobile */
+  }
+}
+
+
+    /* Hero */
+    .hero{position:relative;text-align:center;color:#fff;}
+    .hero img{width:100%;height: 500px;;object-fit:cover;}
+    .hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      background:transparent;padding:30px;border-radius:12px; float: left;}
+    .hero-text h1{font-size:38px;margin-bottom:15px; float: left;}
+    .hero-text p{font-size:18px;}
+
+    /* Best Sellers */
+    .best-sellers{padding:60px 10%;text-align:center;}
+    .best-sellers h2{font-size:30px;color:#d4af37;margin-bottom:40px;}
+    .products{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;}
+    .product{background:#fff;padding:15px;border-radius:12px;border:6px solid #b89028;
+      box-shadow:0 3px 12px rgba(0,0,0,0.1);transition:.3s;}
+    .product:hover{transform:scale(1.05);}
+    .product img{width:220px;height:280px;object-fit:cover;border-radius:12px;}
+    .product p{margin-top:10px;font-weight:500;}
+    .shop-btn{margin-top:40px;padding:14px 34px;background:linear-gradient(45deg,#d4af37,#f1d675);
+      color:#fff;border:none;border-radius:30px;cursor:pointer;font-size:16px;font-weight:600;
+      box-shadow:0 3px 10px rgba(0,0,0,0.15);transition:.3s;}
+    .shop-btn:hover{background:linear-gradient(45deg,#b89028,#e6c756);
+      transform:translateY(-2px);}
+   /* Banner */
+.footer-banner2{
+  position: relative;
+  width: 100%;
+  height: 350px;
+  background: url(banner1.png)
+    no-repeat center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.footer-banner2::before{
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); /* dark overlay */
+}
+
+.footer-banner2 h2,
+.footer-banner2 p{
+  position: relative;
+  z-index: 1;
+}
+
+.footer-banner2 h2{
+  font-size: 36px;
+  margin-bottom: 15px;
+  color: #f1d675;
+}
+
+.footer-banner2 p{
+  font-size: 18px;
+}
+ .gender-section{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.gender-card{
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  
+}
+
+.gender-card img{
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gender-link{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  color: #fff;
+  padding: 14px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  
+}
+
+.gender-card:hover img{
+  transform: scale(1.1);
+}
+
+.gender-card:hover .gender-link{
+  opacity: 1;
+}
+
+/* ✅ Responsive */
+@media (max-width: 768px){
+  .gender-section{
+    grid-template-columns: 1fr;
+  }
+  .gender-card img{
+    height: 550px;
+  }
+}
+
+.expensive-section {
+  padding: 60px 40px;
+  background: url(background.jpg);
+   background-size: cover; /* image poore area ko cover karegi */
+      background-position: center; /* image center me rahegi */
+      background-repeat: no-repeat; /* repeat nahi hogi */
+  text-align: center;
+}
+
+.expensive-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #c8a951; /* golden touch */
+}
+
+.expensive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.expensive-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+  border:3px solid #b89028;
+}
+
+.expensive-card:hover {
+  transform: translateY(-8px);
+}
+
+.expensive-card video {
+  width: 100%;
+  height: 450px; /* zyada height */
+  object-fit: cover;
+  border: none;
+  display: block;
+}
+
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.card-info p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #c8a951;
+}
+
+/* ✅ Responsive */
+@media (max-width: 992px) {
+  .expensive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .expensive-card video {
+    height: 350px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 600px) {
+  .expensive-grid {
+    grid-template-columns: 1fr;
+  }
+  .expensive-card video {
+    height: 220px;
+  }
+}
+
+    
+
+
+    /* Banner */
+   /* Banner */
+.footer-banner{
+  position: relative;
+  width: 100%;
+  height: 350px;
+  background: url(banner.jpg) no-repeat;
+  width: 100%;
+ background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  border:4px solid #b8860b;
+  box-shadow: #b89028;
+}
+
+.footer-banner::before{
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); /* dark overlay */
+}
+
+.footer-banner h2,
+.footer-banner p{
+  position: relative;
+  z-index: 1;
+}
+
+.footer-banner h2{
+  font-size: 36px;
+  margin-bottom: 15px;
+  color: #f1d675;
+}
+
+.footer-banner p{
+  font-size: 18px;
+}
+
+
+  
+.ittar-section {
+  max-width: 1200px;
+  margin: 0 auto;              /* section ko center me lana */
+  display: flex;
+  justify-content: center;     /* cards ko horizontally center */
+  align-items: center;         /* vertically center agar height set ho */
+  gap: 20px;
+  flex-wrap: wrap;             /* responsive ke liye wrap */
+  text-align: center;          /* card ke andar ka text center */
+  background: url(background.jpg);
+  padding: 40px 20px;          /* thoda space andar se */
+}
+
+    .card {
+     width: 22%;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px #b89028;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    .card p {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .rating {
+      color: goldenrod;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .card button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #b8860b;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .card button:hover {
+      background: #c8a951;
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .ittar-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ittar-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+ footer {
+  background:#d8d4cb ;
+  color: #000;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer h3 {
+  color: black;
+  margin-bottom: 15px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ auto wrap for small screens */
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s;
+}
+footer ul li a:hover {
+  color: #b8860b;
+}
+
+.social-links {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ wrap icons in mobile */
+}
+
+.social-links a {
+  color: black;
+  font-size: 22px;
+  margin: 0 5px;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-links a:hover {
+  color: #b8860b;
+  transform: scale(1.2);
+}
+
+footer p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: black;
+}
+
+/* ✅ Responsive Footer */
+@media (max-width: 768px) {
+  footer ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .social-links {
+    gap: 15px;
+  }
+}
+
+  /* WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background 0.3s;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background: #20b358;
+  }
+
+  /* ✅ Responsive */
+  @media (max-width: 768px) {
+    footer h3 {
+      font-size: 1.2rem;
+    }
+    .social-links {
+      font-size: 0.9rem;
+    }
+    .whatsapp-float {
+      width: 50px;
+      height: 50px;
+      bottom: 15px;
+      right: 15px;
+    }
+    .whatsapp-float svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    footer ul {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .whatsapp-float {
+      width: 45px;
+      height: 45px;
+      bottom: 12px;
+      right: 12px;
+    }
+    .whatsapp-float svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+
+
+    /* Responsive */
+    @media(max-width:1024px){
+      .video-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .hero-text h1{font-size:28px;}
+      .hero-text p{font-size:16px;}
+      .video-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <!-- Navbar -->
+<nav class="navbar">
+  <img src="logo (2).jpg" alt="Logo">
+
+  <!-- Navigation Links -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+     <li><a href="menfragrances.html"> Men Fragrances</a></li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+ <button class="search-btn" onclick="openSearch()">
+  🔍Search
+</button>
+
+  <!-- Hamburger Menu (only mobile) -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <span class="close-btn" onclick="closeSearch()">&times;</span>
+  <div class="search-box">
+    <input type="text" placeholder="Search perfumes...">
+  </div>
+</div>
+
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="home.jpg" alt="Perfume Hero">
+    <div class="hero-text">
+      <h1>Premium Scents | Exclusive Prices</h1>
+      <p>“Perfume is more than fragrance; it is the silent language of elegance, leaving behind memories that never fade.”</p>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="best-sellers">
+    <h2>Our Best Sellers</h2>
+    <div class="products">
+      <div class="product"><img src="best seller.jpg" alt=""><p>Victoria Secret Bomb Shell</p><br> 1650/- PKR </p></div>
+      <div class="product"><img src="best seller2.jpg" alt=""><p>Imagination</p> <br> <p>2250/- PKR</p></div>
+      <div class="product"><img src="best seller 3.jpg" alt=""><p>Invictus Intense </p>  br1650/- PKR</div>
+    </div>
+    <a href="https://wa.me/923003331981"><button class="shop-btn">Shop Now</button></a>
+  </section>
+ <!-- Banner -->
+  <section class="footer-banner2">
+  <h2>“A perfume is a signature you wear without ink.”</h2>
+  <p>Aura | Whiff | Prive</p>
+</section>
+  
+<section class="gender-section">
+  <div class="gender-card">
+    <img src="gender female.jpg" alt="For Women">
+    <a href="womenfragrances.html" class="gender-link">Explore Fragrances For Women</a>
+  </div>
+  <div class="gender-card">
+    <img src="gender male.jpg" alt="For Men">
+    <a href="menfragrances.html" class="gender-link"> Explore Fragrances For Men</a>
+  </div>
+</section>
+
+
+
+
+ <section class="expensive-section">
+  <h2>Our Expensive Fragrances</h2>
+  <div class="expensive-grid">
+    <div class="expensive-card">
+      <video src="video4.mp4" autoplay muted loop playsinline></video>
+      <div class="card-info">
+        <h3>IMAGINATION</h3>
+        <p>2250/- PKR</p>
+      </div>
+    </div>
+
+    <div class="expensive-card">
+      <video src="video 2.mp4" autoplay muted loop playsinline></video>
+      <div class="card-info">
+        <h3>YSL Y</h3>
+        <p>1650/- PKR</p>
+      </div>
+    </div>
+
+    <div class="expensive-card">
+      <video src="video3.mp4" autoplay muted loop playsinline></video>
+      <div class="card-info">
+        <h3>OUD</h3>
+        <p>$280</p>
+      </div>
+    </div>
+
+    <div class="expensive-card">
+      <video src="video1.mp4" autoplay muted loop playsinline></video>
+      <div class="card-info">
+        <h3>OMBRE NOMADE</h3>
+        <p>2250/- PKR</p>
+      </div>
+    </div>
+    
+  </div>
+   
+</section>
+
+ 
+
+  <!-- Banner -->
+  <section class="footer-banner" style="align-items: center;">
+  <h2>“Fragrance speaks the words the heart cannot say.”</h2>
+  <p>Aroma | Exclusif | Sillage</p>
+</section>
+<br>
+<section class="ittar-section" style="align-items: center;">
+    <div class="card">
+      <img src="ittar1.jpg"
+           data-original="ittar1.jpg" 
+           data-hover="ittar1.jpg" 
+           alt="Ittar 1">
+      <h3>White Oud</h3>
+      <p>Price 6ml: 800 PKR</p>
+      <p>Price 12ml: 1500 PKR</p>
+      <div class="rating">⭐⭐⭐⭐☆</div>
+       <a href="https://wa.me/923003331981"><button class="shop-btn">Shop Now</button></a>
+    </div>
+
+    <div class="card">
+      <img src="ittar2.jpg"  
+           data-original="ittar2.jpg" 
+           data-hover="ittar2.jpg" 
+           alt="Ittar 2">
+      <h3>Black Oud</h3>
+      <p>Price 6ml: 1200 PKR</p>
+      <p>Price 12ml: 2400 PKR</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+       <a href="https://wa.me/923003331981"><button class="shop-btn">Shop Now</button></a>
+    </div>
+
+    <div class="card">
+      <img src="ittar3.jpg" 
+           data-original="ittar3.jpg" 
+           data-hover="ittar3.jpg" 
+           alt="Ittar 3">
+      <h3>Oud Supreme</h3>
+      <p>Price 6ml: 850 PKR</p>
+       <p>Price 12ml: 1600 PKR</p>
+      <div class="rating">⭐⭐⭐⭐☆</div>
+       <a href="https://wa.me/923003331981"><button class="shop-btn">Shop Now</button></a>
+    </div>
+
+    <div class="card">
+      <img src="ittar4.jpg" 
+           data-original="ittar4.jpg" 
+           data-hover="ittar4.jpg" 
+           alt="Ittar 4">
+      <h3>Oud Maracuja </h3>
+      <p>Price 6ml: 1000 PkR</p>
+       <p>Price 12ml: 2000 PKR</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+       <a href="https://wa.me/923003331981"><button class="shop-btn">Shop Now</button></a>
+    </div>
+  </section>
+
+<br>
+ <footer>
+  <h3>Smell n' Buy</h3>
+  <ul>
+  <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+    <li><a href="menfragrances.html"> MenFragrances</a></li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+  <!-- ✅ Social Icons -->
+  <div class="social-links">
+    <a href="https://www.instagram.com/smell_n_buy___?utm_source=qr&igsh=eWtzN3B4bjlndzNo" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@smell.n.buy1?_t=ZS-8zsnnpe78kR&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/923003331981" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    
+  </div>
+
+  <p>© 2025 Smell n' Buy | All Rights Reserved</p>
+</footer>
+
+
+<!-- ✅ Sticky WhatsApp Button -->
+<a href="https://wa.me/923003331981" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
+    <path d="M16 .667C7.64.667.667 7.64.667 16c0 2.82.74 5.567 2.147 7.99L.667 31.333l7.523-2.107A15.283 15.283 0 0 0 16 31.333c8.36 0 15.333-6.973 15.333-15.333S24.36.667 16 .667zm0 27.2c-2.58 0-5.093-.693-7.293-2.007l-.52-.307-4.467 1.25 1.2-4.587-.293-.533A12.668 12.668 0 1 1 28.667 16c0 7.013-5.653 11.867-12.667 11.867zm7.28-9.093c-.4-.2-2.387-1.173-2.753-1.307-.367-.133-.633-.2-.9.2-.267.4-1.033 1.307-1.267 1.573-.233.267-.467.3-.867.1-.4-.2-1.693-.62-3.227-1.98-1.193-1.067-2-2.387-2.233-2.787-.233-.4-.025-.613.175-.813.18-.18.4-.467.6-.7.2-.233.267-.4.4-.667.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.783-.662-.683-.9-.683-.233 0-.5-.033-.767-.033-.267 0-.7.1-1.067.5-.367.4-1.4 1.367-1.4 3.333 0 1.967 1.433 3.867 1.633 4.133.2.267 2.82 4.313 6.833 6.047 4.013 1.733 4.413 1.16 5.213 1.093.8-.067 2.387-.973 2.72-1.913.333-.933.333-1.733.233-1.9-.1-.167-.367-.267-.767-.467z"/>
+  </svg>
+</a>
+  <!-- JS -->
+  <script>
+    // Autoplay videos on scroll
+    const videos=document.querySelectorAll("video");
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.play();}
+        else{entry.target.pause();}
+      });
+    },{threshold:0.5});
+    videos.forEach(video=>observer.observe(video));
+
+    // Search overlay toggle
+    function openSearch(){
+      document.getElementById("searchOverlay").classList.add("active");
+    }
+    function closeSearch(){
+      document.getElementById("searchOverlay").classList.remove("active");
+    }
+   // Toggle text on click (only one visible at a time)
+function toggleText(element){
+  // sab boxes se class hatao
+  document.querySelectorAll(".gender").forEach(g => g.classList.remove("show-text"));
+  // sirf clicked box par lagao
+  element.classList.add("show-text");
+}
+// Toggle Menu in mobile
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+function openSearch(){
+  document.getElementById("searchOverlay").classList.add("active");
+}
+function closeSearch(){
+  document.getElementById("searchOverlay").classList.remove("active");
+}
+document.querySelectorAll('.card').forEach(card => {
+const img = card.querySelector('img');
+const orig = card.getAttribute('data-original-src');
+const hover = card.getAttribute('data-hover-src');
+
+
+if(!orig || !hover) return;
+
+
+card.addEventListener('mouseenter', () => {
+img.src = hover;
+img.style.transform = 'scale(1.04)';
+});
+
+
+card.addEventListener('mouseleave', () => {
+img.src = orig;
+img.style.transform = 'scale(1)';
+});
+
+
+card.addEventListener('click', (e) => {
+img.src = hover;
+img.style.transform = 'scale(1.04)';
+});
+
+
+card.addEventListener('focus', () => {
+img.src = hover;
+img.style.transform = 'scale(1.04)';
+});
+card.addEventListener('blur', () => {
+img.src = orig;
+img.style.transform = 'scale(1)';
+});
+});
+  const cards = document.querySelectorAll('.card img');
+    cards.forEach(img => {
+      const original = img.getAttribute('data-original');
+      const hover = img.getAttribute('data-hover');
+
+      img.addEventListener('mouseover', () => {
+        img.src = hover;
+      });
+
+      img.addEventListener('mouseout', () => {
+        img.src = original;
+      });
+
+      img.addEventListener('click', () => {
+        img.src = hover;
+      });
+    });
+
+  </script>
+  </script>
+
+</body>
+</html>

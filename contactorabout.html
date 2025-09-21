@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>About & Contact - Smell n' Buy</title>
+  <!-- instant SVG favicon (data URI) — paste inside <head> -->
+<link rel="icon" href="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <rect width='100' height='100' fill='%23ffffff'/>
+  <circle cx='50' cy='50' r='45' fill='%23d4af37'/>
+  <text x='50' y='68' font-size='65' text-anchor='middle' font-family='Brush Script MT, cursive' fill='%23000000'>S</text>
+</svg>">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #fff;
+      color: #333;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+ .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 8%;background:#eeeae0;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);position:sticky;top:0;z-index:999;
+    }
+    .navbar img{height:50px;}
+    .nav-links{list-style:none;display:flex;gap:25px;}
+    .nav-links li a{text-decoration:none;color:#333;font-weight:500;transition:.3s;}
+    .nav-links li a:hover{color:#d4af37;}
+    .search-btn{background:#d4af37;color:#fff;border:none;padding:6px 14px;
+      border-radius:20px;cursor:pointer;transition:.3s;}
+    .search-btn:hover{background:#e0ae31;}
+
+   .search-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);display:flex;justify-content:center;
+  align-items:center;z-index:1000;visibility:hidden;opacity:0;
+  transition:opacity 0.3s, visibility 0.3s;
+}
+.search-overlay.active{visibility:visible;opacity:1;}
+.search-box{width:80%;max-width:600px;}
+.search-box input{width:100%;padding:15px;font-size:20px;
+  border:none;border-radius:8px;}
+.close-btn{position:absolute;top:20px;right:30px;font-size:28px;
+  color:#fff;cursor:pointer;}
+      /* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #333;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* hide links by default */
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 8%;
+    background: #eeeae0;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+  }
+  .nav-links li {
+    margin: 10px 0;
+  }
+  .nav-links.show {
+    display: flex; /* show links when menu open */
+  }
+  .menu-toggle {
+    display: block; /* hamburger button visible only on mobile */
+  }
+}
+
+
+    h1, h2 {
+      color: #b8860b;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* About Section */
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .about-section img {
+      width: 300px;
+      height: auto;
+      border-radius: 15px;
+      border: 3px solid #b8860b;
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: slideInLeft 1s ease forwards 0.5s;
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+      opacity: 0;
+      transform: translateX(50px);
+      animation: slideInRight 1s ease forwards 0.8s;
+    }
+
+    @keyframes slideInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      color: #b8860b;
+      font-weight: bold;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: #fdf6e3;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 2px solid #b8860b;
+      border-bottom: 2px solid #b8860b;
+    }
+
+    .contact-info {
+      margin: 20px 0;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin: 10px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .contact-links a:hover {
+      color: #b8860b;
+      transform: scale(1.1);
+    }
+
+    /* Map */
+    .map-container {
+      margin: 30px auto;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+    }
+    
+
+  footer {
+  background:#d8d4cb ;
+  color: #000;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer h3 {
+  color: black;
+  margin-bottom: 15px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ auto wrap for small screens */
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s;
+}
+footer ul li a:hover {
+  color: #b8860b;
+}
+
+.social-links {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ wrap icons in mobile */
+}
+
+.social-links a {
+  color: black;
+  font-size: 22px;
+  margin: 0 5px;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-links a:hover {
+  color: #b8860b;
+  transform: scale(1.2);
+}
+
+footer p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: black;
+}
+
+/* ✅ Responsive Footer */
+@media (max-width: 768px) {
+  footer ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .social-links {
+    gap: 15px;
+  }
+}
+
+  /* WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background 0.3s;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background: #20b358;
+  }
+
+  /* ✅ Responsive */
+  @media (max-width: 768px) {
+    footer h3 {
+      font-size: 1.2rem;
+    }
+    .social-links {
+      font-size: 0.9rem;
+    }
+    .whatsapp-float {
+      width: 50px;
+      height: 50px;
+      bottom: 15px;
+      right: 15px;
+    }
+    .whatsapp-float svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    footer ul {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .whatsapp-float {
+      width: 45px;
+      height: 45px;
+      bottom: 12px;
+      right: 12px;
+    }
+    .whatsapp-float svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+
+
+    /* Responsive */
+    @media(max-width:1024px){
+      .video-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .hero-text h1{font-size:28px;}
+      .hero-text p{font-size:16px;}
+      .video-grid{grid-template-columns:1fr;}
+    }
+
+    @media (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-section img {
+        width: 220px;
+      }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+  <!-- Navbar -->
+<nav class="navbar">
+  <img src="logo (2).jpg" alt="Logo">
+
+  <!-- Navigation Links -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+     <li><a href="menfragrances.html"> Men Fragrances</a></li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+ <button class="search-btn" onclick="openSearch()">
+  🔍Search
+</button>
+
+  <!-- Hamburger Menu (only mobile) -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <span class="close-btn" onclick="closeSearch()">&times;</span>
+  <div class="search-box">
+    <input type="text" placeholder="Search perfumes...">
+  </div>
+</div>
+
+
+
+
+  <!-- ✅ About Section -->
+  <h1>About Us</h1>
+  <div class="about-section">
+    <img src="aboutpic.jpg" alt="Perfume Bottle">
+    <div class="about-text">
+      <p>
+        Welcome to <span class="highlight">Smell n' Buy</span>, your trusted destination for 
+        <span class="highlight">premium fragrances</span>.  
+        Each perfume in our collection is carefully selected to ensure quality, elegance, and uniqueness.
+      </p>
+      <p>
+        We provide <span class="highlight">exclusive scents</span> for men and women that enhance your personality, 
+        boost confidence, and leave a lasting impression. Our services are dedicated to making 
+        luxury accessible and trustworthy.
+      </p>
+    </div>
+  </div>
+
+  <!-- ✅ Contact Section -->
+  <div class="contact-section">
+    <h2>Contact Us</h2>
+    <p>Have questions? Reach out to us — we’re here to help you find your perfect fragrance.</p>
+    <div class="contact-info">
+      <p><b>📞 Phone:</b> +92 300 3331981</p>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.instagram.com" target="_blank">📷 Instagram</a>
+      <a href="https://www.tiktok.com/@smell.n.buy1?_t=ZS-8zsnnpe78kR&_r=1" target="_blank">🎵 TikTok</a>
+      <a href="https://wa.me/923003331981" target="_blank">💬 WhatsApp</a>
+     
+    </div>
+  </div>
+
+  <!-- ✅ Location Map -->
+  <div class="map-container">
+  <h2>Our Location</h2>
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2125.9941329050325!2d74.33927443244924!3d31.526988122739002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDMxJzM2LjgiTiA3NMKwMjAnMjYuMSJF!5e0!3m2!1sen!2s!4v1758464469304!5m2!1sen!2s" 
+    width="600" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+ <footer>
+  <h3>Smell n' Buy</h3>
+  <ul>
+  <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+    <li><a href="menfragrances.html"> Men Fragrances  <li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+  <!-- ✅ Social Icons -->
+  <div class="social-links">
+    <a href="https://www.instagram.com/smell_n_buy___?utm_source=qr&igsh=eWtzN3B4bjlndzNo" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@smell.n.buy1?_t=ZS-8zsnnpe78kR&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/923003331981" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    
+  </div>
+
+  <p>© 2025 Smell n' Buy | All Rights Reserved</p>
+</footer>
+<!-- ✅ Sticky WhatsApp Button -->
+<a href="https://wa.me/923003331981" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
+    <path d="M16 .667C7.64.667.667 7.64.667 16c0 2.82.74 5.567 2.147 7.99L.667 31.333l7.523-2.107A15.283 15.283 0 0 0 16 31.333c8.36 0 15.333-6.973 15.333-15.333S24.36.667 16 .667zm0 27.2c-2.58 0-5.093-.693-7.293-2.007l-.52-.307-4.467 1.25 1.2-4.587-.293-.533A12.668 12.668 0 1 1 28.667 16c0 7.013-5.653 11.867-12.667 11.867zm7.28-9.093c-.4-.2-2.387-1.173-2.753-1.307-.367-.133-.633-.2-.9.2-.267.4-1.033 1.307-1.267 1.573-.233.267-.467.3-.867.1-.4-.2-1.693-.62-3.227-1.98-1.193-1.067-2-2.387-2.233-2.787-.233-.4-.025-.613.175-.813.18-.18.4-.467.6-.7.2-.233.267-.4.4-.667.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.783-.662-.683-.9-.683-.233 0-.5-.033-.767-.033-.267 0-.7.1-1.067.5-.367.4-1.4 1.367-1.4 3.333 0 1.967 1.433 3.867 1.633 4.133.2.267 2.82 4.313 6.833 6.047 4.013 1.733 4.413 1.16 5.213 1.093.8-.067 2.387-.973 2.72-1.913.333-.933.333-1.733.233-1.9-.1-.167-.367-.267-.767-.467z"/>
+  </svg>
+</a>
+<script>
+    function openSearch(){
+  document.getElementById("searchOverlay").classList.add("active");
+}
+function closeSearch(){
+  document.getElementById("searchOverlay").classList.remove("active");
+}
+</script>
+</body>
+</html>

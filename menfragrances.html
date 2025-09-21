@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women Fragrances</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.html">
+  <link rel="stylesheet" href="womenfragrances.html">
+ <!-- instant SVG favicon (data URI) — paste inside <head> -->
+<link rel="icon" href="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <rect width='100' height='100' fill='%23ffffff'/>
+  <circle cx='50' cy='50' r='45' fill='%23d4af37'/>
+  <text x='50' y='68' font-size='65' text-anchor='middle' font-family='Brush Script MT, cursive' fill='%23000000'>S</text>
+</svg>">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: url(third\ page\ background.jpg);
+      margin: 0;
+      height: 100vh; background-size: cover; /* image poore area ko cover karegi */
+      background-position: center; /* image center me rahegi */
+      background-repeat: no-repeat; /* repeat nahi hogi */
+      color: #333;
+      opacity: 0;
+      animation: pageFade 1s ease forwards;
+    }
+    @keyframes pageFade {
+      to { opacity: 1; }
+    }
+ /* Navbar */
+    .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 8%;background:#eeeae0;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);position:sticky;top:0;z-index:999;
+    }
+    .navbar img{height:50px;}
+    .nav-links{list-style:none;display:flex;gap:25px;}
+    .nav-links li a{text-decoration:none;color:#333;font-weight:500;transition:.3s;}
+    .nav-links li a:hover{color:#d4af37;}
+    .search-btn{background:#d4af37;color:#fff;border:none;padding:6px 14px;
+      border-radius:20px;cursor:pointer;transition:.3s;}
+    .search-btn:hover{background:#e0ae31;}
+
+   .search-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);display:flex;justify-content:center;
+  align-items:center;z-index:1000;visibility:hidden;opacity:0;
+  transition:opacity 0.3s, visibility 0.3s;
+}
+.search-overlay.active{visibility:visible;opacity:1;}
+.search-box{width:80%;max-width:600px;}
+.search-box input{width:100%;padding:15px;font-size:20px;
+  border:none;border-radius:8px;}
+.close-btn{position:absolute;top:20px;right:30px;font-size:28px;
+  color:#fff;cursor:pointer;}
+      /* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #333;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* hide links by default */
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 8%;
+    background: #eeeae0;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+  }
+  .nav-links li {
+    margin: 10px 0;
+  }
+  .nav-links.show {
+    display: flex; /* show links when menu open */
+  }
+  .menu-toggle {
+    display: block; /* hamburger button visible only on mobile */
+  }
+}
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      font-size: 2.5rem;
+      color: #b8860b;
+      font-weight: bold;
+      opacity: 0;
+      transform: translateY(-30px);
+      animation: headingSlide 1s ease forwards 0.5s;
+    }
+    @keyframes headingSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: 0 0 8px rgba(184, 134, 11, 0.5);
+      }
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border:5px solid #95a6dc;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px #b8860b;
+    }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .card h3 {
+      text-align: center;
+      padding: 10px;
+      color: #333;
+    }
+    .card .details {
+      text-align: center;
+      padding: 10px;
+    }
+    .price {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #b8860b;
+      margin: 5px 0;
+    }
+    .stars {
+      color: #f4c542;
+      font-size: 1rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0, 0, 0, 0.7);
+      padding-top: 50px;
+    }
+    .modal-content {
+      background: white;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+      animation: modalZoom 0.4s ease;
+    }
+    @keyframes modalZoom {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      height: 350px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 26px;
+      color: #333;
+      background: #f5f5f5;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      line-height: 35px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .close-btn:hover {
+      background: #e0c36e;
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .shop-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #b8860b;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .shop-btn:hover {
+      background: #8b6508;
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card img { height: 200px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      .card img { height: 180px; }
+    }
+    
+    footer {
+  background:#d8d4cb ;
+  color: #000;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer h3 {
+  color: black;
+  margin-bottom: 15px;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ auto wrap for small screens */
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s;
+}
+footer ul li a:hover {
+  color: #b8860b;
+}
+
+.social-links {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ wrap icons in mobile */
+}
+
+.social-links a {
+  color: black;
+  font-size: 22px;
+  margin: 0 5px;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-links a:hover {
+  color: #b8860b;
+  transform: scale(1.2);
+}
+
+footer p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: black;
+}
+
+/* ✅ Responsive Footer */
+@media (max-width: 768px) {
+  footer ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .social-links {
+    gap: 15px;
+  }
+}
+
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background 0.3s;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background: #20b358;
+  }.whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background 0.3s;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background: #20b358;
+  }
+  </style>
+</head>
+<body>
+ <!-- Navbar -->
+  <!-- Navbar -->
+<nav class="navbar">
+  <img src="logo (2).jpg" alt="Logo">
+
+  <!-- Navigation Links -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+     <li><a href="menfragrances.html"> Men Fragrances</a></li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+ <button class="search-btn" onclick="openSearch()">
+  🔍Search
+</button>
+
+  <!-- Hamburger Menu (only mobile) -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <span class="close-btn" onclick="closeSearch()">&times;</span>
+  <div class="search-box">
+    <input type="text" placeholder="Search perfumes...">
+  </div>
+</div>
+
+
+
+  <h1>Men Fragrances</h1>
+
+  <div class="container">
+    <div class="card" onclick="openModal(1)">
+      <img src="men6.jpg" alt=" Bloom" >
+      <h3>JPG Ultramale</h3>
+      <div class="details">
+        <div class="price">1850/- PkR</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(2)">
+      <img src="men2.jpg" alt="Golden Aura">
+      <h3>YSL Y</h3>
+      <div class="details">
+        <div class="price">1650/- PkR</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(3)">
+      <img src="men3.jpg" alt="Velvet Rose">
+      <h3>Invictus Intense</h3>
+      <div class="details">
+        <div class="price">1650/- PkR</div>
+        <div class="stars">★★★☆☆</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(4)">
+      <img src="men4.jpg" alt="Pearl Essence">
+      <h3>Creed Inventus</h3>
+      <div class="details">
+        <div class="price">1850/- PkR</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(5)">
+      <img src="men5.jpg" alt="Mystic Oud" style="height: 350px;">
+      <h3>Dior Sauvage</h3>
+      <div class="details">
+        <div class="price">1850/- PkR</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+     <div class="card" onclick="openModal(4)">
+      <img src="men1.jpg" alt="Pearl Essence" style="height: 350px;" >
+      <h3>Ombre Nomade</h3>
+      <div class="details">
+        <div class="price">2250/- PkR</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(5)">
+      <img src="men7.jpg" alt="Mystic Oud" style="height: 350px;" >
+      <h3>Imagination</h3>
+      <div class="details">
+        <div class="price">2250 /- PkR</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="modal1">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(1)">&times;</span>
+      <img src="men6.jpg" alt="Royal Bloom">
+      <h2>JPG Ultramale</h2>
+      <p>JPG Ultramale Inspired Fragrance
+Fresh, bold, and irresistible! With fruity top notes, a spicy heart, and a warm vanilla-woody base, this scent keeps you confident and memorable all day and night. Confidence in a bottle! Fruity freshness meets a spicy heart and a long-lasting vanilla-woody finish for every occasion. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal2">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(2)">&times;</span>
+      <img src="men2.jpg" alt="Golden Aura">
+      <h2>YSL Y</h2>
+      <p>YSL Y Inspired Fragrance
+Fresh, energetic aur confident! Citrus aur fruity top notes ke saath, aromatic heart aur warm woody base ke sath ye scent aapko har moment me yaadgar aur classy feel karata hai. Perfect for day or night. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal3">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(3)">&times;</span>
+      <img src="men3.jpg" alt="Velvet Rose">
+      <h2>Invictus Intense</h2>
+      <p>Invictus Intense is a bold and captivating fragrance that exudes strength and determination. It opens with fresh and zesty notes of grapefruit and marine accords, creating an invigorating and energetic vibe. The heart blends aromatic spices with a hint of lavender, adding intensity and depth. Its base of guaiac wood, patchouli, and ambergris gives a warm, powerful, and long-lasting finish. Invictus Intense is designed for confident men who want to leave a lasting impression, making it perfect for evening wear or special occasions. (50ml)</p>
+      <a href="#" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal4">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(4)">&times;</span>
+      <img src="men4.jpg" alt="Pearl Essence">
+      <h2>Creed Anventus</h2>
+      <p>Creed Aventus is a fragrance that perfectly blends confidence and elegance. Its scent is powerful and sophisticated, featuring fresh fruity notes like pineapple and bergamot that create a vibrant and energetic feel. The heart carries hints of rose, birch, and jasmine, adding depth and masculinity to the fragrance. The base notes of oakmoss, musk, and vanilla provide a long-lasting and memorable finish. Creed Aventus is ideal for those who want to make a subtle yet strong impression, making it a perfect companion for both formal and casual occasions. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal5">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(5)">&times;</span>
+      <img src="men5.jpg" alt="Mystic Oud">
+      <h2>Dior Sauvage</h2>
+      <p>Dior Sauvage is an iconic perfume inspired by wide-open landscapes and untamed freedom. With vibrant top notes of Calabrian bergamot and a spicy heart of Sichuan pepper, it delivers a fresh yet powerful burst of energy. The scent deepens with amberwood and musky undertones, creating a fragrance that is both rugged and refined. Designed for men who embrace confidence and individuality, Sauvage leaves behind a long-lasting, captivating trail. More than just a perfume, it is a symbol of strength, sophistication, and timeless masculinity. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+   <div class="modal" id="modal4">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(6)">&times;</span>
+      <img src="men1.jpg" alt="Pearl Essence">
+      <h2>Ombre Nomade</h2>
+      <p>Ombre Nomade is an opulent oriental fragrance crafted around the rare and powerful essence of oud. Blended with smoky woods, warm amber, and subtle hints of raspberry, it creates a scent that is both intense and refined. This perfume is designed for true fragrance connoisseurs who seek exclusivity and timeless elegance. Deep, bold, and long-lasting, Ombre Nomade leaves behind a captivating trail that reflects luxury, mystery, and individuality. More than just a scent, it is a journey into the world of rare sophistication. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal5">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal( 7 )">&times;</span>
+      <img src="men7.jpg" alt="Imagination">
+      <h2>Imagination</h2>
+      <p>Imagination is a luminous and refreshing perfume that embodies the spirit of innovation and endless possibility. Opening with sparkling notes of citrus, it blends seamlessly with black tea, neroli, and ambrox to create a fragrance that feels both radiant and refined. Designed for the dreamer and the visionary, Imagination captures the balance of freshness and sophistication in every spritz. Long-lasting and uplifting, it is more than just a perfume — it is a tribute to creativity, freedom, and the beauty of limitless horizons. (50ml)</p>
+      <a href="https://wa.me/923003331981" class="shop-btn">Shop Now</a>
+    </div>
+  </div>
+<footer>
+  <h3>Smell n' Buy</h3>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="womenfragrances.html"> Women Fragrances</a></li>
+    <li><a href="menfragrances.html"> MenFragrances</a></li>
+    <li><a href="contactorabout.html">Contact</a></li>
+  </ul>
+
+  <!-- ✅ Social Icons -->
+  <div class="social-links">
+    <a href="https://www.instagram.com/smell_n_buy___?utm_source=qr&igsh=eWtzN3B4bjlndzNo" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@smell.n.buy1?_t=ZS-8zsnnpe78kR&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/923003331981" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    
+  </div>
+
+  <p>© 2025 Smell n' Buy | All Rights Reserved</p>
+</footer>
+<!-- ✅ Sticky WhatsApp Button -->
+<a href="https://wa.me/923003331981" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
+    <path d="M16 .667C7.64.667.667 7.64.667 16c0 2.82.74 5.567 2.147 7.99L.667 31.333l7.523-2.107A15.283 15.283 0 0 0 16 31.333c8.36 0 15.333-6.973 15.333-15.333S24.36.667 16 .667zm0 27.2c-2.58 0-5.093-.693-7.293-2.007l-.52-.307-4.467 1.25 1.2-4.587-.293-.533A12.668 12.668 0 1 1 28.667 16c0 7.013-5.653 11.867-12.667 11.867zm7.28-9.093c-.4-.2-2.387-1.173-2.753-1.307-.367-.133-.633-.2-.9.2-.267.4-1.033 1.307-1.267 1.573-.233.267-.467.3-.867.1-.4-.2-1.693-.62-3.227-1.98-1.193-1.067-2-2.387-2.233-2.787-.233-.4-.025-.613.175-.813.18-.18.4-.467.6-.7.2-.233.267-.4.4-.667.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.783-.662-.683-.9-.683-.233 0-.5-.033-.767-.033-.267 0-.7.1-1.067.5-.367.4-1.4 1.367-1.4 3.333 0 1.967 1.433 3.867 1.633 4.133.2.267 2.82 4.313 6.833 6.047 4.013 1.733 4.413 1.16 5.213 1.093.8-.067 2.387-.973 2.72-1.913.333-.933.333-1.733.233-1.9-.1-.167-.367-.267-.767-.467z"/>
+  </svg>
+</a>
+
+  <script>
+    function openModal(id) {
+      document.getElementById("modal" + id).style.display = "block";
+    }
+    function closeModal(id) {
+      document.getElementById("modal" + id).style.display = "none";
+    }
+    window.onclick = function(event) {
+      for (let i = 1; i <= 5; i++) {
+        let modal = document.getElementById("modal" + i);
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      }
+    }
+    function openSearch(){
+  document.getElementById("searchOverlay").classList.add("active");
+}
+function closeSearch(){
+  document.getElementById("searchOverlay").classList.remove("active");
+}
+  </script>
+</body>
+</html>
+
